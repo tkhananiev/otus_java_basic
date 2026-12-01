@@ -5,10 +5,6 @@ import java.util.*;
 public class PhoneBook {
     private Map<String, Set<String>> phoneBook = new TreeMap<>();
 
-    public PhoneBook() {
-
-    }
-
     public void add(String fullName, String phoneNumber) {
         if (phoneBook.containsKey(fullName)) {
             phoneBook.get(fullName).add(phoneNumber);
