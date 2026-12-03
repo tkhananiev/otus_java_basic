@@ -6,16 +6,15 @@ public class PhoneBook {
     private Map<String, Set<String>> phoneBook = new TreeMap<>();
 
     public void add(String fullName, String phoneNumber) {
-        if (phoneBook.containsKey(fullName)) {
-            phoneBook.get(fullName).add(phoneNumber);
-        } else {
-            phoneBook.put(fullName, new HashSet<>());
-            phoneBook.get(fullName).add(phoneNumber);
-        }
+        phoneBook.computeIfAbsent(fullName, k -> new HashSet<>()).add(phoneNumber);
     }
 
     public Set<String> find(String fullName) {
-        return phoneBook.getOrDefault(fullName, null);
+        Set<String> phoneNumbers = new HashSet<>();  //= phoneBook.get(fullName);
+        if (phoneBook.containsKey(fullName)) {
+            phoneNumbers.addAll(phoneBook.get(fullName));
+        }
+        return phoneNumbers;
     }
 
     public boolean containsPhoneNumber(String phoneNumber) {
