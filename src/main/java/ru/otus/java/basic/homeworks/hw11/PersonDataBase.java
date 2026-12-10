@@ -11,7 +11,7 @@ public class PersonDataBase {
     }
 
     public Person findById(Long id) {
-        return people.getOrDefault(id, null);
+        return people.get(id);
     }
 
     public void add(Person person) {
@@ -26,14 +26,9 @@ public class PersonDataBase {
     }
 
     public boolean isEmployee(Long id) {
+        if (!people.containsKey(id)) {
+            return false;
+        }
         return !isManager(findById(id));
     }
-
-//    public void personToMap(List<Person> people) {
-//        Map<Long, Person> peopleToMap = new HashMap<>();
-//        for (Person person : people) {
-//            peopleToMap.put(person.getId(), person);
-//        }
-//        //return peopleToMap;
-//    }
 }
