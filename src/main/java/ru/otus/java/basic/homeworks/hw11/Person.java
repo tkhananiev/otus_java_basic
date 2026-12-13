@@ -1,9 +1,9 @@
 package ru.otus.java.basic.homeworks.hw11;
 
 public class Person {
-    private String name;
+    private final String name;
     private Position position;
-    private Long id;
+    private final Long id;
 
     public Person(Long id, Position position, String name) {
         this.id = id;
