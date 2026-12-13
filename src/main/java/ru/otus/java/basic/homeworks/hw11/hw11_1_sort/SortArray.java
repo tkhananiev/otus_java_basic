@@ -1,4 +1,4 @@
-package ru.otus.java.basic.homeworks.hw11;
+package ru.otus.java.basic.homeworks.hw11.hw11_1_sort;
 
 public class SortArray {
     public static void bubbleSort(int[] arr) {
