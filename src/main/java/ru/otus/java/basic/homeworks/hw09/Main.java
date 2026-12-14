@@ -50,6 +50,7 @@ public class Main {
         List<Integer> result = new ArrayList<Integer>();
         for (int i = min; i <= max; i++) {
             result.add(i);
+            if (i == max) break;
         }
         return result;
     }
@@ -95,7 +96,7 @@ public class Main {
         for (Employee employee : employees) {
             sum += employee.getAge();
         }
-        int averageAge = sum / employees.size();
+        double averageAge = (double)sum / employees.size();
         return averageAge > age;
     }
 
