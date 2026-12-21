@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class BinarySearchTree<T extends Comparable<T>> implements SearchTree<T> {
-    Node<T> root;
+    private final Node<T> root;
 
     public BinarySearchTree(List<T> list) {
         root = buildBinaryTree(list, 0, list.size() - 1);
@@ -34,13 +34,12 @@ public class BinarySearchTree<T extends Comparable<T>> implements SearchTree<T> 
         if (Objects.isNull(node)) {
             return null;
         }
-        if (element.compareTo(node.getValue()) == 0) {
-            return node.getValue();
-        } else if (element.compareTo(node.getValue()) < 0) {
-            return find(node.getLeftChild(), element);
-        } else {
-            return find(node.getRightChild(), element);
-        }
+        int cmpr = element.compareTo(node.getValue());
+        return switch (Integer.signum(cmpr)) {
+            case 0 -> node.getValue();
+            case -1 -> find(node.getLeftChild(), element);
+            default -> find(node.getRightChild(), element);
+        };
     }
 
 
